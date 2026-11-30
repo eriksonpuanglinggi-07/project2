@@ -34,7 +34,7 @@ Route::middleware('auth')->group(function () {
 
 // Admin
 Route::prefix('admin')->middleware('auth')->group(function () {
-    Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/produk', [ProductController::class, 'adminIndex'])->name('admin.produk');
     Route::get('/produk/tambah', [ProductController::class, 'create'])->name('admin.produk.create');
     Route::post('/produk', [ProductController::class, 'store'])->name('admin.produk.store');
