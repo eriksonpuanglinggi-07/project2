@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
@@ -43,4 +44,16 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::delete('/produk/{id}', [ProductController::class, 'destroy'])->name('admin.produk.destroy');
     Route::get('/orders', [OrderController::class, 'adminIndex'])->name('admin.orders');
     Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('admin.orders.status');
+});
+
+// SEMENTARA: hapus setelah selesai diperiksa
+Route::get('/cek-db', function () {
+    return [
+        'koneksi'       => config('database.default'),
+        'database'      => DB::connection()->getDatabaseName(),
+        'DB_NAME'       => env('DB_NAME'),
+        'DB_DATABASE'   => env('DB_DATABASE'),
+        'jumlah_produk' => DB::table('products')->count(),
+        'migrasi'       => DB::table('migrations')->pluck('migration'),
+    ];
 });
